@@ -14,7 +14,6 @@ typedef struct tipoCelda {
 } tipoCelda;
 #endif
 
-
 typedef struct {
     tipoCelda *frente, *fondo;
 } Cola;

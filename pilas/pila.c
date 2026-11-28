@@ -1,51 +1,43 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <errno.h>
-#include "../pilas/pila.h"
+#include "pila.h"
 
+int pilaCreaVacia(Pila *p) {
+    if (p == NULL)
+        return -1;
 
-
-int pilaCreaVacia(Pila *p)
-{
-    if (p == NULL) return -1;
     *p = NULL;
     return 0;
 }
 
-int pilaVacia(Pila *p)
-{
-    if (*p == NULL) return -1;
-    else if (p == NULL) return 1;
-    else return 0;
+int pilaVacia(Pila *p) {
+    return p == NULL || *p == NULL;
 }
 
-int pilaInserta(Pila *p,tipoElemento elemento)
-{
-    /*
-    if (NULL == malloc(sizeof(tipoCelda)) || p == NULL) return -n;
-    malloc(sizeof(tipoCelda))
-    nuevo->elemento = elemento;
+int pilaInserta(Pila *p, tipoElemento elemento) {
+    if (p == NULL)
+        return -1;
+    
+    tipoCelda *nuevo = malloc(sizeof(tipoCelda));
+    if (nuevo == NULL)
+        return -2;
+    
     nuevo->sig = *p;
+    nuevo->elemento = elemento;
     *p = nuevo;
     return 0;
-    */
-    if (p.raiz = p.ultimo) return -3; // Pila llena
-    else
-    {
-        p.raiz = p.raiz + 1;
-        p.elemento[p.raiz] = x
-    }
 }
 
-int pilaSuprime(Pila *p, tipoElemento *elemento)
-{
-   if (pilaVacia(p) == 1) return -4; // Pila vacía
-   else
-   {
-        *elemento = (*p)->elemento;
-        aBorrar = *p;
-        *p = aBorrar->sig;
-        free(aBorrar)
-        return 0;
-   }
+int pilaSuprime(Pila *p, tipoElemento *elemento) {
+    if (p == NULL || elemento == NULL)
+        return -1;
+    if (pilaVacia(p))
+        return -2;
+    
+    tipoCelda *borrar = *p;
+    *elemento = (*p)->elemento;
+    *p = (*p)->sig;
+
+    free(borrar);
+    return 0;
 }

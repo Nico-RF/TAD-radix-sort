@@ -25,7 +25,7 @@ pruebaPila: pruebaPila.c pilas/pila.h pilas/pila.o
 	gcc -g pruebaPila.c pilas/pila.o -o pruebaPila
 
 pruebaCola: pruebaCola.c colas/cola.h colas/cola.o
-	gcc -g pruebaPila.c pilas/pila.o -o pruebaPila
+	gcc -g pruebaCola.c colas/cola.o -o pruebaCola
 
 
 # Limpiar
