@@ -19,7 +19,7 @@ radixSort.o: radixSort.c radixSort.h listas/lista.h
 	
 # Pruebas
 pruebaRadixSort: pruebaRadixSort.c listas/lista.h listas/lista.o radixSort.o
-	gcc -g pruebaRadixSort.c radixSort.o listas/lista.o -o pruebaRadixSort
+	gcc -g pruebaRadixSort.c radixSort.o listas/lista.o -lm -o pruebaRadixSort
 
 pruebaPila: pruebaPila.c pilas/pila.h pilas/pila.o
 	gcc -g pruebaPila.c pilas/pila.o -o pruebaPila

@@ -305,6 +305,32 @@ int inserta(tipoElemento x, tipoPosicion p, Lista *l, int verbose)
     return 0;
 }
 
+int insertaFinal(tipoElemento x, Lista *l, int verbose) {
+/*
+    Función insertaFinal: inserta el elemento x al final de la lista l.
+
+    Devuelve un entero:
+        - -1: la lista no existe.
+        - -2: la lista no está inicializada.
+        - -3: la posición final no es válida.
+        - -4: no se ha podido insertar el nodo por falta de memoria.
+        -  0: la ejecución se ha efectuado correctamente.
+
+    Parámetros:
+        - tipoElemento x: valor del elemento que se desea insertar.
+        - Lista *l: puntero a la lista enlazada.
+        - int verbose: si vale 1, muestra los errores por stderr.
+
+    Nota:
+        La inserción se realiza después del último nodo de la lista,
+        utilizando el campo ultimo. Por tanto, no es necesario recorrer
+        la lista para encontrar su posición final.
+        Su complejidad temporal es O(1).
+*/
+    if (l == NULL)
+        return -1;
+    return inserta(x, l->ultimo, l, verbose);
+}
 
 int suprime(tipoPosicion p, Lista *l)
 /*
@@ -410,18 +436,22 @@ tipoPosicion localiza(tipoElemento x, Lista *l)
 }
 
 
-tipoElemento recupera(tipoPosicion p, Lista *l, int verbose)
+int recupera(tipoPosicion p, Lista *l,
+             tipoElemento *resultado, int verbose)
 /*
-    Función recupera: devuelve el valor del elemento situado en
-    la posición p.
+    Función recupera: almacena en resultado el valor del elemento
+    situado en la posición p.
 
-    Devuelve:
-        - -1 si la lista o la posición no son válidas.
-        - El valor del elemento situado en p en caso contrario.
+    Devuelve un entero:
+        - -1: la lista no existe, no está inicializada,
+          la posición no es válida o resultado es NULL.
+        -  0: la ejecución se ha efectuado correctamente.
 
     Parámetros:
         - tipoPosicion p: posición del elemento que se desea recuperar.
         - Lista *l: puntero a la lista.
+        - tipoElemento *resultado: dirección donde se almacenará
+          el valor recuperado.
         - int verbose: si vale 1, muestra los errores por stderr.
 
     Precondiciones:
@@ -433,7 +463,7 @@ tipoElemento recupera(tipoPosicion p, Lista *l, int verbose)
 */
 {
     if (l == NULL || l->raiz == NULL || l->ultimo == NULL ||
-        p == NULL || p->sig == NULL)
+        p == NULL || p->sig == NULL || resultado == NULL)
     {
         if (verbose)
             fprintf(stderr, "Error: Posición inválida para recuperar.\n");
@@ -441,7 +471,8 @@ tipoElemento recupera(tipoPosicion p, Lista *l, int verbose)
         return -1;
     }
 
-    return p->sig->elemento;
+    *resultado = p->sig->elemento;
+    return 0;
 }
 
 
