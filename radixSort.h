@@ -1,5 +1,5 @@
 #ifndef __RADIX_SORT_H
-#define __RADIX_SOTT_H
+#define __RADIX_SORT_H
 
 #include "./listas/lista.h"
 
