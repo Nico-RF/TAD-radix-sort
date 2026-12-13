@@ -3,7 +3,14 @@
 # ( Añadir las reglas necesarias para la correcta compilación de todas las implementaciones que se piden)
 
 
+# General
+.PHONY: all objetos pruebas clean
+all: objetos pruebas
+
+
 # Objetos
+objetos: colas/cola.o listas/lista.o pilas/pila.o radixSort.o
+
 colas/cola.o: colas/cola.c colas/cola.h
 	gcc -g -c colas/cola.c -o colas/cola.o
 
@@ -14,10 +21,12 @@ pilas/pila.o: pilas/pila.c pilas/pila.h
 	gcc -g -c pilas/pila.c -o pilas/pila.o
 
 radixSort.o: radixSort.c radixSort.h listas/lista.h 
-	gcc -g -c radixSort.c 
-
+	gcc -g -c radixSort.c -o radixSort.o
+	
 	
 # Pruebas
+pruebas: pruebaRadixSort pruebaPila pruebaCola
+
 pruebaRadixSort: pruebaRadixSort.c listas/lista.h listas/lista.o radixSort.o
 	gcc -g pruebaRadixSort.c radixSort.o listas/lista.o -lm -o pruebaRadixSort
 
@@ -30,6 +39,6 @@ pruebaCola: pruebaCola.c colas/cola.h colas/cola.o
 
 # Limpiar
 clean:
-	rm *.o colas/cola.o listas/lista.o pilas/pila.o radixSort.o 
+	rm *.o colas/cola.o listas/lista.o pilas/pila.o radixSort.o
 	rm pruebaCola pruebaPila pruebaRadixSort	
 	
