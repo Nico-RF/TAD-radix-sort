@@ -6,9 +6,14 @@
 
 <br />
 
-*BLANCO DE LA IGLESIA, DAVID*. [@Ugulberto](https://github.com/Ugulberto)
+ENLACE A TRAVÉS DEL CUAL SE PUEDE ACCEDER AL PROYECTO: [Enlace](https://github.com/Nico-RF/TAD-radix-sort/)
 
-*RODRÍGUEZ FERNÁNDEZ, NICOLÁS*. [@Nico-RF](https://github.com/Nico-RF/)
+<br />
+<br />
+
+***BLANCO DE LA IGLESIA,*** &nbsp;&nbsp; ***DAVID***. &nbsp;&nbsp;&nbsp; [@Ugulberto](https://github.com/Ugulberto)
+
+***RODRÍGUEZ FERNÁNDEZ, NICOLÁS***. [@Nico-RF](https://github.com/Nico-RF/)
 <br />
 <br />
 
@@ -40,24 +45,25 @@ Para la entrega se deben completar los ficheros indicados en el enunciado de la 
 <br />
 
 ## Arquitectura del proyecto:
-    TAD-radix-sort/  # Root del proyecto
-      ├── colas/        
-      │   ├── cola.c      
-      │   └── cola.h    
-      ├── listas/
-      ├── ├── lista.c         
-      │   └── lista.h    
-      ├── pilas/        
-      │   ├── pila.c    
-      │   └── pila.h
-      ├── entregaTAD2026.pdf 
-      ├── makefile       # Automatización de la compilación
-      ├── pruebaCola.c
-      ├── pruebaPila.c
-      ├── pruebaRadixSort.c
-      ├── radixSort.c
-      ├── radixSort.h
-      └── README.md      # Documentación del proyecto
+  TAD-radix-sort
+    .
+    ├── README.md
+    ├── colas
+    │   ├── cola.c
+    │   └── cola.h
+    ├── entregaTAD2026.pdf
+    ├── listas
+    │   ├── lista.c
+    │   └── lista.h
+    ├── makefile
+    ├── pilas
+    │   ├── pila.c
+    │   └── pila.h
+    ├── pruebaCola.c
+    ├── pruebaPila.c
+    ├── pruebaRadixSort.c
+    ├── radixSort.c
+    └── radixSort.h
 
 ## Ejecución:
 Para que funcione el proyecto, en terminal (por ejemplo, de un entorno WSL), deberemos:
