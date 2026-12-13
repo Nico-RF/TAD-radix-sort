@@ -12,8 +12,8 @@
 <br />
 <br />
 
-__Nota:__ Informe: **xx.x**. <br />
-&emsp;&emsp;&ensp;&nbsp;Defensa: **xx.x**.
+__Nota:__ Entrega: **xx.x**. <br />
+&emsp;&emsp;&ensp;&nbsp;Examen: **xx.x**.
 <br />
 <br />
 
@@ -65,7 +65,7 @@ Para que funcione el proyecto, en terminal (por ejemplo, de un entorno WSL), deb
 > make
 
 2. Ejecutar el programa:
-> ./radix_sort
+> ./pruebaRadixSort
 
 3. Limpiar archivos temporales y binarios:
 > make clean
