@@ -45,25 +45,25 @@ Para la entrega se deben completar los ficheros indicados en el enunciado de la 
 <br />
 
 ## Arquitectura del proyecto:
-  TAD-radix-sort
-    .
-    ├── README.md
-    ├── colas
-    │   ├── cola.c
-    │   └── cola.h
-    ├── entregaTAD2026.pdf
-    ├── listas
-    │   ├── lista.c
-    │   └── lista.h
-    ├── makefile
-    ├── pilas
-    │   ├── pila.c
-    │   └── pila.h
-    ├── pruebaCola.c
-    ├── pruebaPila.c
-    ├── pruebaRadixSort.c
-    ├── radixSort.c
-    └── radixSort.h
+    TAD-radix-sort
+      .
+      ├── colas
+      │   ├── cola.c
+      │   └── cola.h
+      ├── listas
+      │   ├── lista.c
+      │   └── lista.h 
+      ├── pilas
+      │   ├── pila.c
+      │   └── pila.h
+      ├── README.md
+      ├── entregaTAD2026.pdf
+      ├── makefile
+      ├── pruebaCola.c
+      ├── pruebaPila.c
+      ├── pruebaRadixSort.c
+      ├── radixSort.c
+      └── radixSort.h
 
 ## Ejecución:
 Para que funcione el proyecto, en terminal (por ejemplo, de un entorno WSL), deberemos:
