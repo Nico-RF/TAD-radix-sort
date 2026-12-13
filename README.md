@@ -6,7 +6,7 @@
 
 <br />
 
-ENLACE A TRAVÉS DEL CUAL SE PUEDE ACCEDER AL PROYECTO: [Enlace](https://github.com/Nico-RF/TAD-radix-sort/)
+ENLACE PARA ACCEDER AL PROYECTO Y A LA LÍNEA DE TIEMPO DE CONTRIBUCIONES: [Enlace](https://github.com/Nico-RF/TAD-radix-sort/)
 
 <br />
 <br />
