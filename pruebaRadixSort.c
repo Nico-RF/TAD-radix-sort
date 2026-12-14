@@ -127,6 +127,8 @@ int medirTiemposVRadixSort(const char *nombreFichero, int nMin, int nMax, int in
 int main(int argc, char *argv[]) {
     srand(time(NULL));
 
+    printf("\nUso:\n  %s                          -> Prueba visual con 15 elementos\n  %s <fichero_resultados.csv> -> Estudio experimental de tiempos\n\n", argv[0], argv[0]);
+
     /* Modo estudio experimental: ./pruebaRadixSort resultados.txt */
     if (argc == 2) {
         printf("Iniciando estudio experimental de RadixSort...\n\n");
@@ -153,12 +155,13 @@ int main(int argc, char *argv[]) {
 
         printf("\n\nLista ordenada:\n");
         imprime(&miLista, 0);
-        printf("\n");
+        printf("\n\n");
 
         destruye(&miLista);
         return 0;
     }
 
-    printf("\nUso:\n  %s                          -> Prueba visual con 15 elementos\n  %s <fichero_resultados.csv> -> Estudio experimental de tiempos\n\n", argv[0], argv[0]);
+    printf("\nUso:\n  %s                          -> Prueba visual con 15 elementos\n  %s <resultados.csv> -> Estudio experimental de tiempos\n\n", argv[0], argv[0]);
+    
     return -1;
 }

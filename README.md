@@ -68,7 +68,7 @@ Para la entrega se deben completar los ficheros indicados en el enunciado de la 
 ## Ejecución:
 Para que funcione el proyecto, en terminal (por ejemplo, de un entorno WSL), deberemos:
 1. Compilar el proyecto:
-> make
+> make all
 
 2. Ejecutar el programa:
 > ./pruebaRadixSort
