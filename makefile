@@ -38,7 +38,11 @@ pruebaCola: pruebaCola.c colas/cola.h colas/cola.o
 
 
 # Limpiar
-clean:
-	rm *.o colas/cola.o listas/lista.o pilas/pila.o radixSort.o
-	rm pruebaCola pruebaPila pruebaRadixSort	
+clean: clean_f clean_r
+
+clean_f:
+	rm -f *.o colas/cola.o listas/lista.o pilas/pila.o
+	rm -f pruebaCola pruebaPila pruebaRadixSort	
 	
+clean_r:
+	rm -f *.csv

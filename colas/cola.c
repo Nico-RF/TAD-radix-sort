@@ -36,7 +36,8 @@ int colaInserta(Cola *c, tipoElemento elemento) {
         c->frente = nuevo;
     } 
     else c->fondo->sig = nuevo;
-    c->fondo = nuevo;
+
+    // c->fondo = nuevo;
 
     return 0;
 }

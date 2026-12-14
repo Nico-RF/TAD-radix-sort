@@ -20,11 +20,11 @@ int radixSort(Lista *miLista, int nGrupos, int nCifras)
     */
     int i, j, codError;
 
-    if (miLista == NULL || miLista->raiz == NULL)
-        return -1; // La lista estaba mal creada
+    if (miLista == NULL || miLista->raiz == NULL) return -1; // La lista estaba mal creada
 
-    if (nGrupos <= 0 || nCifras <= 0)
-        return -2; // los parámetros eran incorrectos
+    if (nGrupos <= 0 || nCifras <= 0) return -2; // los parámetros eran incorrectos
+
+    if (vacia(miLista) == 1) return 0; // la lista estaba vacía
 
     Lista *grupos = malloc(nGrupos * sizeof(Lista));
     if (grupos == NULL)
@@ -33,29 +33,39 @@ int radixSort(Lista *miLista, int nGrupos, int nCifras)
     for (j = 0; j < nGrupos; j++)
     {
         codError = creaVacia(&grupos[j]);
-        if (codError)
+        if (codError) {
+            for (int k = 0; k < j; k++) destruye(&grupos[k]);
+            free(grupos);
             return codError;
+        }
     }
 
     for (i = 0; i < nCifras; i++)
     {
         for (j = 0; j < nGrupos; j++)
         {
-            grupos[j].raiz->sig = NULL;
-            grupos[j].ultimo = grupos[j].raiz;
+            codError = anula(&grupos[j]);
+            if (codError)
+                return codError;
         }
 
-        if (primero(miLista, 1)->sig == NULL)
-            printf("BRUH...\n");
         codError = distribuir(miLista, grupos, nGrupos, i + 1);
-
         if (codError)
+        {
+            for (int k = 0; k < nGrupos; k++)
+                destruye(&grupos[k]);
+            free(grupos);
             return codError;
+        }
 
         codError = concatenar(miLista, grupos, nGrupos);
-
         if (codError)
+        {
+            for (int k = 0; k < nGrupos; k++)
+                destruye(&grupos[k]);
+            free(grupos);
             return codError;
+        }
     }
 
     for (j = 0; j < nGrupos; j++)
