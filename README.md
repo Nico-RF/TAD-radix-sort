@@ -68,10 +68,13 @@ Para la entrega se deben completar los ficheros indicados en el enunciado de la 
 ## Ejecución:
 Para que funcione el proyecto, en terminal (por ejemplo, de un entorno WSL), deberemos:
 1. Compilar el proyecto:
-> make all
+> make
 
-2. Ejecutar el programa:
+2. Ejecutar el programa, en función del uso:
+&nbsp;&nbsp;&nbsp;&nbsp;a) Prueba visual con 20 elementos
 > ./pruebaRadixSort
+&nbsp;&nbsp;&nbsp;&nbsp;b) Estudio experimental de tiempos
+> ./pruebaRadixSort <resultados.csv>
 
 3. Limpiar archivos temporales y binarios:
 > make clean
