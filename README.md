@@ -80,7 +80,7 @@ Para que funcione el proyecto, en terminal (por ejemplo, de un entorno WSL), deb
 El proyecto finaliza con la ejecución del código y comprobando que, efectivamente, el Radix Sort tiene una complejidad lineal de O(n), como se ve en la siguiente imagen:
 
 <p align="center">
-  <img src="./resultados_informe.jpeg" alt="Gráfico de resultados_informe" width="600" />
+  <img src="./resultados_informe.jpg" alt="Gráfico de resultados_informe" width="600" />
 </p>
 
 
