@@ -14,9 +14,9 @@ int rellenarListaAleatoria(Lista *l, int numElementos, int rango) {
     int i, codError;
 
     anula(l);
-    p = primero(l, 0);
+    p = primero(l);
     for (i = 0; i < numElementos; i++) {
-        codError = inserta(rand() % rango, p, l, 0);
+        codError = inserta(rand() % rango, p, l);
         if (codError)
             return codError;
         p = siguiente(p, l);
@@ -30,15 +30,15 @@ int copiarLista(Lista *origen, Lista *destino) {
     int codError;
 
     anula(destino);
-    pOrig = primero(origen, 0);
-    pDest = primero(destino, 0);
+    pOrig = primero(origen);
+    pDest = primero(destino);
 
     while (pOrig != fin(origen)) {
-        codError = recupera(pOrig, origen, &elem, 0);
+        codError = recupera(pOrig, origen, &elem);
         if (codError)
             return codError;
 
-        codError = inserta(elem, pDest, destino, 0);
+        codError = inserta(elem, pDest, destino);
         if (codError)
             return codError;
 
@@ -140,7 +140,7 @@ int main(int argc, char *argv[]) {
         rellenarListaAleatoria(&miLista, numElementos, 100000);
 
         printf("Lista original (%d elementos):\n", numElementos);
-        imprime(&miLista, 0);
+        imprime(&miLista);
 
         codigoError = radixSort(&miLista, 10, 5);
         if (codigoError) {
@@ -150,7 +150,7 @@ int main(int argc, char *argv[]) {
         }
 
         printf("\n\nLista ordenada:\n");
-        imprime(&miLista, 0);
+        imprime(&miLista);
         printf("\n\n");
 
         destruye(&miLista);

@@ -20,26 +20,26 @@ int vacia(Lista *l);
 int anula(Lista *l);
 int destruye(Lista *l);
 
-int inserta(tipoElemento x, tipoPosicion p, Lista *l, int verbose);
-int insertaFinal(tipoElemento x, Lista *l, int verbose);
+int inserta(tipoElemento x, tipoPosicion p, Lista *l);
+int insertaFinal(tipoElemento x, Lista *l);
 int suprime(tipoPosicion p, Lista *l);
 
 int traspasarNodo(tipoPosicion p, Lista *la,
-                  tipoPosicion q, Lista *lb, int verbose);
+                  tipoPosicion q, Lista *lb);
 
-int concatenarListas(Lista *lA, Lista *lB, int verbose);
+int concatenarListas(Lista *lA, Lista *lB);
 
 
-tipoPosicion primero(Lista *l, int verbose);
+tipoPosicion primero(Lista *l);
 tipoPosicion fin(Lista *l);
 tipoPosicion siguiente(tipoPosicion p, Lista *l);
 tipoPosicion anterior(tipoPosicion p, Lista *l);
 
 tipoPosicion localiza(tipoElemento x, Lista *l);
 int recupera(tipoPosicion p, Lista *l,
-             tipoElemento *resultado, int verbose);
+             tipoElemento *resultado);
 
-void imprime(Lista *l, int verbose);
+void imprime(Lista *l);
 
 
 #endif

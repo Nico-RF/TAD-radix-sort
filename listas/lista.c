@@ -115,7 +115,7 @@ int destruye(Lista *l)
 }
 
 
-void imprime(Lista *l, int verbose)
+void imprime(Lista *l)
 /*
     Función imprime: muestra por pantalla todos los elementos de la
     lista.
@@ -133,23 +133,15 @@ void imprime(Lista *l, int verbose)
 */
 {
     tipoCelda *aImprimir;
-    int posicion;
 
     if (l == NULL || l->raiz == NULL || l->ultimo == NULL)
         return;
 
-    posicion = 1;
     aImprimir = l->raiz->sig;
 
     while (aImprimir != NULL)
     {
-        if (verbose)
-            printf("Valor: %d en posición: %d\n",
-                   aImprimir->elemento, posicion);
-        else
-            printf(" %d ", aImprimir->elemento);
-
-        posicion++;
+        printf(" %d ", aImprimir->elemento);
         aImprimir = aImprimir->sig;
     }
 }
@@ -193,7 +185,7 @@ tipoPosicion anterior(tipoPosicion p, Lista *l)
 }
 
 
-tipoPosicion primero(Lista *l, int verbose)
+tipoPosicion primero(Lista *l)
 /*
     Función primero: devuelve la primera posición de la lista.
 
@@ -216,17 +208,13 @@ tipoPosicion primero(Lista *l, int verbose)
 {
     if (l == NULL)
     {
-        if (verbose)
-            fprintf(stderr, "Fallo precondición: lista no existente!\n");
-
+//            fprintf(stderr, "Fallo precondición: lista no existente!\n");
         return NULL;
     }
 
     if (l->raiz == NULL || l->ultimo == NULL)
     {
-        if (verbose)
-            fprintf(stderr, "Fallo precondición: lista no inicializada!\n");
-
+//            fprintf(stderr, "Fallo precondición: lista no inicializada!\n");
         return NULL;
     }
 
@@ -234,7 +222,7 @@ tipoPosicion primero(Lista *l, int verbose)
 }
 
 
-int inserta(tipoElemento x, tipoPosicion p, Lista *l, int verbose)
+int inserta(tipoElemento x, tipoPosicion p, Lista *l)
 /*
     Función inserta: inserta el elemento x en la lista l en la posición p.
 
@@ -263,25 +251,19 @@ int inserta(tipoElemento x, tipoPosicion p, Lista *l, int verbose)
 
     if (l == NULL)
     {
-        if (verbose)
-            fprintf(stderr, "Fallo precondición: lista no existente!\n");
-
+//            fprintf(stderr, "Fallo precondición: lista no existente!\n");
         return -1;
     }
 
     if (l->raiz == NULL || l->ultimo == NULL)
     {
-        if (verbose)
-            fprintf(stderr, "Fallo precondición: lista no inicializada!\n");
-
+//            fprintf(stderr, "Fallo precondición: lista no inicializada!\n");
         return -2;
     }
 
     if (p == NULL)
     {
-        if (verbose)
-            fprintf(stderr, "Fallo precondición: posición no válida!\n");
-
+//            fprintf(stderr, "Fallo precondición: posición no válida!\n");
         return -3;
     }
 
@@ -289,9 +271,7 @@ int inserta(tipoElemento x, tipoPosicion p, Lista *l, int verbose)
 
     if (nuevo == NULL)
     {
-        if (verbose)
-            fprintf(stderr, "Fallo reserva memoria!\n");
-
+//            fprintf(stderr, "Fallo reserva memoria!\n");
         return -4;
     }
 
@@ -305,7 +285,7 @@ int inserta(tipoElemento x, tipoPosicion p, Lista *l, int verbose)
     return 0;
 }
 
-int insertaFinal(tipoElemento x, Lista *l, int verbose) {
+int insertaFinal(tipoElemento x, Lista *l) {
 /*
     Función insertaFinal: inserta el elemento x al final de la lista l.
 
@@ -329,7 +309,7 @@ int insertaFinal(tipoElemento x, Lista *l, int verbose) {
 */
     if (l == NULL)
         return -1;
-    return inserta(x, l->ultimo, l, verbose);
+    return inserta(x, l->ultimo, l);
 }
 
 int suprime(tipoPosicion p, Lista *l)
@@ -437,7 +417,7 @@ tipoPosicion localiza(tipoElemento x, Lista *l)
 
 
 int recupera(tipoPosicion p, Lista *l,
-             tipoElemento *resultado, int verbose)
+             tipoElemento *resultado)
 /*
     Función recupera: almacena en resultado el valor del elemento
     situado en la posición p.
@@ -465,9 +445,7 @@ int recupera(tipoPosicion p, Lista *l,
     if (l == NULL || l->raiz == NULL || l->ultimo == NULL ||
         p == NULL || p->sig == NULL || resultado == NULL)
     {
-        if (verbose)
-            fprintf(stderr, "Error: Posición inválida para recuperar.\n");
-
+//            fprintf(stderr, "Error: Posición inválida para recuperar.\n");
         return -1;
     }
 
@@ -512,7 +490,7 @@ int anula(Lista *l)
 
 
 int traspasarNodo(tipoPosicion p, Lista *la,
-                  tipoPosicion q, Lista *lb, int verbose)
+                  tipoPosicion q, Lista *lb)
 /*
     Función traspasarNodo: extrae el nodo situado en la posición p
     de la lista la y lo inserta después de la posición q de la lista lb.
@@ -545,26 +523,20 @@ int traspasarNodo(tipoPosicion p, Lista *la,
 
     if (la == NULL || lb == NULL)
     {
-        if (verbose)
-            fprintf(stderr, "Fallo precondición: alguna de las listas no existe!\n");
-
+//            fprintf(stderr, "Fallo precondición: alguna de las listas no existe!\n");
         return -1;
     }
 
     if (la->raiz == NULL || la->ultimo == NULL ||
         lb->raiz == NULL || lb->ultimo == NULL)
     {
-        if (verbose)
-            fprintf(stderr, "Fallo precondición: alguna lista no está inicializada!\n");
-
+//            fprintf(stderr, "Fallo precondición: alguna lista no está inicializada!\n");
         return -2;
     }
 
     if (p == NULL || p->sig == NULL || q == NULL)
     {
-        if (verbose)
-            fprintf(stderr, "Fallo precondición: alguna posición no es válida!\n");
-
+//            fprintf(stderr, "Fallo precondición: alguna posición no es válida!\n");
         return -3;
     }
 
@@ -594,7 +566,7 @@ int traspasarNodo(tipoPosicion p, Lista *la,
 }
 
 
-int concatenarListas(Lista *lA, Lista *lB, int verbose)
+int concatenarListas(Lista *lA, Lista *lB)
 /*
     Función concatenarListas: concatena la lista lB al final de lA.
 
@@ -617,26 +589,20 @@ int concatenarListas(Lista *lA, Lista *lB, int verbose)
 {
     if (lA == NULL || lB == NULL)
     {
-        if (verbose)
-            fprintf(stderr, "Fallo precondición: alguna de las listas no existe!\n");
-
+//            fprintf(stderr, "Fallo precondición: alguna de las listas no existe!\n");
         return -1;
     }
 
     if (lA == lB)
     {
-        if (verbose)
-            fprintf(stderr, "Fallo precondición: no se puede concatenar una lista consigo misma!\n");
-
+//            fprintf(stderr, "Fallo precondición: no se puede concatenar una lista consigo misma!\n");
         return -2;
     }
 
     if (lA->raiz == NULL || lA->ultimo == NULL ||
         lB->raiz == NULL || lB->ultimo == NULL)
     {
-        if (verbose)
-            fprintf(stderr, "Fallo precondición: alguna lista no está inicializada!\n");
-
+//            fprintf(stderr, "Fallo precondición: alguna lista no está inicializada!\n");
         return -2;
     }
 

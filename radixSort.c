@@ -78,13 +78,13 @@ int radixSort(Lista *miLista, int nGrupos, int nCifras)
 int distribuir(Lista *milista, Lista *grupos,
                int nGrupos, int cifraActual)
 {
-    tipoPosicion posicionActual = primero(milista, 0);
+    tipoPosicion posicionActual = primero(milista);
     tipoElemento actual, indGrupo;
     int codError;
 
     while (posicionActual != fin(milista))
     {
-        codError = recupera(posicionActual, milista, &actual, 0);
+        codError = recupera(posicionActual, milista, &actual);
         if (codError)
             return codError;
 
@@ -96,8 +96,7 @@ int distribuir(Lista *milista, Lista *grupos,
             posicionActual,
             milista,
             fin(&grupos[indGrupo]),
-            &grupos[indGrupo],
-            0
+            &grupos[indGrupo]
         );
 
         if (codError < 0)
@@ -113,7 +112,7 @@ int concatenar(Lista *milista, Lista *grupos, int nGrupos)
 
     for (grupoActual = 0; grupoActual < nGrupos; grupoActual++)
     {
-        codError = concatenarListas(milista, &grupos[grupoActual], 0);
+        codError = concatenarListas(milista, &grupos[grupoActual]);
         if (codError)
             return codError;
     }

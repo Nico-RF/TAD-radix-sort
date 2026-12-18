@@ -64,6 +64,8 @@ Para la entrega se deben completar los ficheros indicados en el enunciado de la 
       ├── pruebaRadixSort.c
       ├── radixSort.c
       └── radixSort.h
+      ├── resultados_informe.csv
+      └── resultados_informe.jpg
 
 ## Ejecución:
 Para que funcione el proyecto, en terminal (por ejemplo, de un entorno WSL), deberemos:
