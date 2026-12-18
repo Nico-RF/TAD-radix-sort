@@ -71,8 +71,10 @@ Para que funcione el proyecto, en terminal (por ejemplo, de un entorno WSL), deb
 > make
 
 2. Ejecutar el programa, en función del uso:
+
 &nbsp;&nbsp;&nbsp;&nbsp;a) Prueba visual con 20 elementos
 > ./pruebaRadixSort
+
 &nbsp;&nbsp;&nbsp;&nbsp;b) Estudio experimental de tiempos
 > ./pruebaRadixSort <resultados.csv>
 
