@@ -207,16 +207,12 @@ tipoPosicion primero(Lista *l)
 */
 {
     if (l == NULL)
-    {
-//            fprintf(stderr, "Fallo precondición: lista no existente!\n");
+//      fprintf(stderr, "Fallo precondición: lista no existente!\n");
         return NULL;
-    }
 
     if (l->raiz == NULL || l->ultimo == NULL)
-    {
-//            fprintf(stderr, "Fallo precondición: lista no inicializada!\n");
+//      fprintf(stderr, "Fallo precondición: lista no inicializada!\n");
         return NULL;
-    }
 
     return l->raiz;
 }
@@ -250,30 +246,22 @@ int inserta(tipoElemento x, tipoPosicion p, Lista *l)
     tipoCelda *nuevo;
 
     if (l == NULL)
-    {
-//            fprintf(stderr, "Fallo precondición: lista no existente!\n");
+//      fprintf(stderr, "Fallo precondición: lista no existente!\n");
         return -1;
-    }
 
     if (l->raiz == NULL || l->ultimo == NULL)
-    {
-//            fprintf(stderr, "Fallo precondición: lista no inicializada!\n");
+//      fprintf(stderr, "Fallo precondición: lista no inicializada!\n");
         return -2;
-    }
 
     if (p == NULL)
-    {
-//            fprintf(stderr, "Fallo precondición: posición no válida!\n");
+//      fprintf(stderr, "Fallo precondición: posición no válida!\n");
         return -3;
-    }
 
     nuevo = (tipoCelda *)malloc(sizeof(tipoCelda));
 
     if (nuevo == NULL)
-    {
-//            fprintf(stderr, "Fallo reserva memoria!\n");
+//      fprintf(stderr, "Fallo reserva memoria!\n");
         return -4;
-    }
 
     nuevo->elemento = x;
     nuevo->sig = p->sig;
@@ -444,10 +432,8 @@ int recupera(tipoPosicion p, Lista *l,
 {
     if (l == NULL || l->raiz == NULL || l->ultimo == NULL ||
         p == NULL || p->sig == NULL || resultado == NULL)
-    {
-//            fprintf(stderr, "Error: Posición inválida para recuperar.\n");
+//      fprintf(stderr, "Error: Posición inválida para recuperar.\n");
         return -1;
-    }
 
     *resultado = p->sig->elemento;
     return 0;
@@ -522,23 +508,17 @@ int traspasarNodo(tipoPosicion p, Lista *la,
     tipoCelda *aux;
 
     if (la == NULL || lb == NULL)
-    {
-//            fprintf(stderr, "Fallo precondición: alguna de las listas no existe!\n");
+//      fprintf(stderr, "Fallo precondición: alguna de las listas no existe!\n");
         return -1;
-    }
 
     if (la->raiz == NULL || la->ultimo == NULL ||
         lb->raiz == NULL || lb->ultimo == NULL)
-    {
-//            fprintf(stderr, "Fallo precondición: alguna lista no está inicializada!\n");
+//      fprintf(stderr, "Fallo precondición: alguna lista no está inicializada!\n");
         return -2;
-    }
 
     if (p == NULL || p->sig == NULL || q == NULL)
-    {
-//            fprintf(stderr, "Fallo precondición: alguna posición no es válida!\n");
+//      fprintf(stderr, "Fallo precondición: alguna posición no es válida!\n");
         return -3;
-    }
 
     aux = p->sig;
 
@@ -588,23 +568,17 @@ int concatenarListas(Lista *lA, Lista *lB)
 */
 {
     if (lA == NULL || lB == NULL)
-    {
-//            fprintf(stderr, "Fallo precondición: alguna de las listas no existe!\n");
+//      fprintf(stderr, "Fallo precondición: alguna de las listas no existe!\n");
         return -1;
-    }
 
     if (lA == lB)
-    {
-//            fprintf(stderr, "Fallo precondición: no se puede concatenar una lista consigo misma!\n");
+//      fprintf(stderr, "Fallo precondición: no se puede concatenar una lista consigo misma!\n");
         return -2;
-    }
 
     if (lA->raiz == NULL || lA->ultimo == NULL ||
         lB->raiz == NULL || lB->ultimo == NULL)
-    {
-//            fprintf(stderr, "Fallo precondición: alguna lista no está inicializada!\n");
+//      fprintf(stderr, "Fallo precondición: alguna lista no está inicializada!\n");
         return -2;
-    }
 
     // Si lB está vacía, no hay nada que trasladar.
     if (lB->raiz->sig == NULL)
