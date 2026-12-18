@@ -76,6 +76,13 @@ Para que funcione el proyecto, en terminal (por ejemplo, de un entorno WSL), deb
 3. Limpiar archivos temporales y binarios:
 > make clean
 
+## Prueba experimental
+El proyecto finaliza con la ejecución del código y comprobando que, efectivamente, el Radix Sort tiene una complejidad lineal de O(n), como se ve en la siguiente imagen:
+
+<p align="center">
+  <img src="./resultados_informe.jpeg" alt="Gráfico de resultados_informe" width="600" />
+</p>
+
 
 ## Disclaimers:
 1.° LA DETECCIÓN DE COPIA, TOTAL O PARCIAL IMPLICA UN CERO AUTOMÁTICO EN LA PARTE PRÁCTICA DE LA ASIGNATURA. <br /><br />
