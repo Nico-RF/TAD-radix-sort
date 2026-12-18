@@ -4,11 +4,9 @@
 #include "./listas/lista.h"
 #include "radixSort.h"
 
-int rellenarLista(Lista *l, int numElementos, int rango);
+int rellenarListaAleatoria(Lista *l, int numElementos, int rango);
 int copiarLista(Lista *origen, Lista *destino);
 int medirTiemposVRadixSort(const char *nombreFichero, int nMin, int nMax, int incremento, int nGrupos, int nCifras);
-
-int purga(Lista *l);
 
 
 int rellenarListaAleatoria(Lista *l, int numElementos, int rango) {
@@ -127,18 +125,16 @@ int medirTiemposVRadixSort(const char *nombreFichero, int nMin, int nMax, int in
 int main(int argc, char *argv[]) {
     srand(time(NULL));
 
-    printf("\nUso:\n  %s                          -> Prueba visual con 15 elementos\n  %s <fichero_resultados.csv> -> Estudio experimental de tiempos\n\n", argv[0], argv[0]);
+    printf("\nUso:\n  %s                  -> Prueba visual con 15 elementos\n  %s <resultados.csv> -> Estudio experimental de tiempos\n\n", argv[0], argv[0]);
 
-    /* Modo estudio experimental: ./pruebaRadixSort resultados.txt */
     if (argc == 2) {
         printf("Iniciando estudio experimental de RadixSort...\n\n");
-        return medirTiemposVRadixSort(argv[1], 5000, 60000, 5000, 10, 5);
+        return medirTiemposVRadixSort(argv[1], 5000, 80000, 5000, 10, 5);
     }
 
-    /* Modo prueba visual rápida (sin argumentos): ./pruebaRadixSort */
     if (argc == 1) {
         Lista miLista;
-        int numElementos = 15, codigoError;
+        int numElementos = 20, codigoError;
 
         creaVacia(&miLista);
         rellenarListaAleatoria(&miLista, numElementos, 100000);
@@ -161,7 +157,5 @@ int main(int argc, char *argv[]) {
         return 0;
     }
 
-    printf("\nUso:\n  %s                          -> Prueba visual con 15 elementos\n  %s <resultados.csv> -> Estudio experimental de tiempos\n\n", argv[0], argv[0]);
-    
     return -1;
 }
