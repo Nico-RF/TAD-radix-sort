@@ -1,30 +1,32 @@
 // Nico was here
 // David was here
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <math.h>
 #include "radixSort.h"
 
-int distribuir(Lista *milista, Lista *grupos, int nGrupos, int cifraActual);
+int distribuir(Lista *milista, Lista *grupos, int nGrupos, unsigned int divisor);
 int concatenar(Lista *milista, Lista *grupos, int nGrupos);
 
 int radixSort(Lista *miLista, int nGrupos, int nCifras)
 {
-    /*
-        Función radixSort (ordenamiento por distribución)
-        Dada una lista enlazada de números enteros, ordenar esa misma lista.
-        Argumentos:
-            - Lista *miLista: lista enlazada a ordenar (quedará ordenada al final de la ejecución de la función)
-            - int nGrupos: numero de grupos posibles (en el caso de un entero, son 10)
-            - int nCifras: numero de cifras del número con más cifras.
-    */
     int i, j, codError;
+    unsigned int divisor = 1;
 
-    if (miLista == NULL || miLista->raiz == NULL) return -1; // La lista estaba mal creada
+    if (miLista == NULL || miLista->raiz == NULL) return -1;
+    if (nGrupos <= 0 || nCifras <= 0) return -2;
+    if (vacia(miLista) == 1) return 0;
 
-    if (nGrupos <= 0 || nCifras <= 0) return -2; // los parámetros eran incorrectos
-
-    if (vacia(miLista) == 1) return 0; // la lista estaba vacía
+    // Al desplazar con INT_MIN, necesitamos recorrer todas las cifras de un unsigned int
+    unsigned int maxVal = UINT_MAX;
+    int cifrasMinimas = 0;
+    while (maxVal > 0) {
+        maxVal /= (unsigned int)nGrupos;
+        cifrasMinimas++;
+    }
+    if (nCifras < cifrasMinimas) {
+        nCifras = cifrasMinimas;
+    }
 
     Lista *grupos = malloc(nGrupos * sizeof(Lista));
     if (grupos == NULL)
@@ -45,11 +47,14 @@ int radixSort(Lista *miLista, int nGrupos, int nCifras)
         for (j = 0; j < nGrupos; j++)
         {
             codError = anula(&grupos[j]);
-            if (codError)
+            if (codError) {
+                for (int k = 0; k < nGrupos; k++) destruye(&grupos[k]);
+                free(grupos);
                 return codError;
+            }
         }
 
-        codError = distribuir(miLista, grupos, nGrupos, i + 1);
+        codError = distribuir(miLista, grupos, nGrupos, divisor);
         if (codError)
         {
             for (int k = 0; k < nGrupos; k++)
@@ -66,6 +71,11 @@ int radixSort(Lista *miLista, int nGrupos, int nCifras)
             free(grupos);
             return codError;
         }
+
+        // Evita desbordamiento en la última vuelta
+        if (i < nCifras - 1) {
+            divisor *= (unsigned int)nGrupos;
+        }
     }
 
     for (j = 0; j < nGrupos; j++)
@@ -76,10 +86,11 @@ int radixSort(Lista *miLista, int nGrupos, int nCifras)
 }
 
 int distribuir(Lista *milista, Lista *grupos,
-               int nGrupos, int cifraActual)
+               int nGrupos, unsigned int divisor)
 {
     tipoPosicion posicionActual = primero(milista);
-    tipoElemento actual, indGrupo;
+    tipoElemento actual;
+    unsigned int indGrupo;
     int codError;
 
     while (posicionActual != fin(milista))
@@ -88,9 +99,9 @@ int distribuir(Lista *milista, Lista *grupos,
         if (codError)
             return codError;
 
-        indGrupo = actual;
-        indGrupo /= pow(nGrupos, cifraActual - 1);
-        indGrupo %= nGrupos;
+        indGrupo = (unsigned int)actual - (unsigned int)INT_MIN;
+        indGrupo /= divisor;
+        indGrupo %= (unsigned int)nGrupos;
 
         codError = traspasarNodo(
             posicionActual,
@@ -105,6 +116,7 @@ int distribuir(Lista *milista, Lista *grupos,
 
     return 0;
 }
+
 int concatenar(Lista *milista, Lista *grupos, int nGrupos)
 {
     int grupoActual;

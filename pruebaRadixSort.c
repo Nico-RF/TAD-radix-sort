@@ -11,12 +11,15 @@ int medirTiemposVRadixSort(const char *nombreFichero, int nMin, int nMax, int in
 
 int rellenarListaAleatoria(Lista *l, int numElementos, int rango) {
     tipoPosicion p;
-    int i, codError;
+    int i, codError, numAleatorio;
 
     anula(l);
     p = primero(l);
     for (i = 0; i < numElementos; i++) {
-        codError = inserta(rand() % rango, p, l);
+        // Genera valores entre -rango y +rango (ambos incluidos)
+        numAleatorio = (rand() % (2 * rango + 1)) - rango;
+
+        codError = inserta(numAleatorio, p, l);
         if (codError)
             return codError;
         p = siguiente(p, l);
